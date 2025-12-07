@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CREATTE | Estudio Creativo y Estratégico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR --- */
+        :root {
+            --primary-light: #FFD6E0;  /* Carmesí claro */
+            --accent: #F85C70;         /* Rojo vívido */
+            --text: #3D3B3B;           /* Gris oscuro */
+            --bg-neutral: #F4F4F1;     /* Amarillo claro/Fondo neutro */
+            --white: #FFFFFF;
+        }
+
+        /* --- ESTILOS GENERALES E INTERACTIVIDAD --- */
+        html {
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-neutral);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal no deseado por animaciones */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Botones más interactivos */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto elástico */
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(248, 92, 112, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(248, 92, 112, 0.5);
+            background-color: #ff475f;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text);
+            color: var(--text);
+            margin-left: 10px;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: rgba(244, 244, 241, 0.95); /* Ligeramente transparente */
+            backdrop-filter: blur(10px); /* Efecto de desenfoque detrás del menú */
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo img:hover {
+             transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        /* Efecto de subrayado animado en el menú */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-neutral) 0%, var(--primary-light) 100%);
+            padding: 100px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            min-height: 85vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: inline-block; /* Necesario para animaciones en texto inline */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: #555;
+        }
+
+        /* --- SOBRE CREATTE --- */
+        .about {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-text h2::before {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 4px;
+            background-color: var(--primary-light);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .highlight-box {
+            background-color: var(--primary-light);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(248, 92, 112, 0.15);
+        }
+        
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            z-index: 0;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover::before {
+            top: -8px;
+            left: -8px;
+        }
+        
+        .highlight-box p {
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+
+        /* --- PILLARS (C-D-G) --- */
+        .pillars {
+            padding: 100px 0;
+            background-color: var(--bg-neutral);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 45px 35px;
+            border-radius: 25px;
+            transition: all 0.4s ease;
+            border-bottom: 5px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Efecto de brillo al pasar el mouse */
+        .pillar-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .pillar-card:hover::after {
+            left: 100%;
+        }
+
+        .icon-box {
+            background-color: var(--primary-light);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            color: var(--accent);
+            font-size: 32px;
+            transition: transform 0.3s ease;
+        }
+        
+        .pillar-card:hover .icon-box {
+            transform: rotateY(360deg);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .pillar-card ul {
+            margin-top: 25px;
+        }
+
+        .pillar-card li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+        
+        .pillar-card li i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* --- NUEVA SECCIÓN: SERVICIOS --- */
+        .services {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-item {
+            background-color: var(--bg-neutral);
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-item:hover {
+            background-color: var(--white);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(248, 92, 112, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .service-item i {
+            font-size: 35px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .service-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+
+        /* --- CTA FINAL --- */
+        .cta-section {
+            background-color: var(--text);
+            background-image: radial-gradient(circle at 20% 50%, rgba(45, 45, 45, 1) 0%, rgba(61, 59, 59, 1) 100%);
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Círculos decorativos de fondo */
+        .cta-section::before, .cta-section::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--accent);
+            opacity: 0.1;
+        }
+        
+        .cta-section::before {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+        }
+        .cta-section::after {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 25px;
+            color: var(--primary-light);
+            font-size: 2.5rem;
+        }
+
+        .cta-section p {
+            margin-bottom: 40px;
+            color: #ddd;
+            font-size: 1.2rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-neutral);
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .social-icons {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Estilos para los iconos sociales interactivos */
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white);
+            color: var(--text);
+            font-size: 22px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 8px 20px rgba(248, 92, 112, 0.3);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero { padding: 60px 0; }
+            .about-grid { grid-template-columns: 1fr; gap: 40px;}
+            .nav-links { display: none; } /* En un sitio real, aquí iría el menú hamburguesa */
+            .highlight-box::before { display: none; } /* Simplificar en móvil */
+            .pillar-card { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">
+                <a href="#">
+                    <img src="logo_creatte.png" alt="Logo Creatte">
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#metodo">Método</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#about">Nosotros</a>
+            </div>
+            <a href="#contacto" class="btn btn-primary">Agendar Cita</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <h1>Transforma ideas en <br><span>contenido que vende</span></h1>
+                <p>Ayudamos a emprendedores y marcas a crear una presencia digital sólida, visualmente profesional y orientada a resultados.</p>
+                <div class="hero-btns">
+                    <a href="#metodo" class="btn btn-primary">Descubre el Método</a>
+                    <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text" data-aos="fade-right" data-aos-delay="200">
+                    <h2>Mucho más que diseño</h2>
+                    <p>En CREATTE combinamos creatividad, estrategia, contenido inteligente y publicidad digital. No nos limitamos a hacer que las cosas se vean bien; nos aseguramos de que conecten y conviertan.</p>
+                    <br>
+                    <p><strong>¿Nuestro objetivo?</strong> Que tu marca tenga una voz propia y un crecimiento real.</p>
+                </div>
+                <div class="highlight-box" data-aos="zoom-in" data-aos-delay="400">
+                    <p>"Diseño con intención, contenido que se mueve y estrategias para ganar."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pillars" id="metodo">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Los 3 Pilares de CREATTE</h2>
+                <p class="section-subtitle">Nuestra metodología probada para el éxito digital</p>
+            </div>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3>1. Crear (C)</h3>
+                    <p>Creatividad con propósito. El punto de partida es la creación visual y verbal.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Diseño atractivo y moderno</li>
+                        <li><i class="fas fa-check-circle"></i> Identidad visual coherente</li>
+                        <li><i class="fas fa-check-circle"></i> Contenidos para captar atención</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>2. Distribuir (D)</h3>
+                    <p>Estrategia y publicidad. Llegamos a la audiencia correcta.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Social Ads (Meta, TikTok, Google)</li>
+                        <li><i class="fas fa-check-circle"></i> Planificación de contenido</li>
+                        <li><i class="fas fa-check-circle"></i> Segmentación estratégica</li>
+                    </ul>
+                </div>
+
+                <div class="pillar-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="icon-box">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>3. Ganar (G)</h3>
+                    <p>Conversión y crecimiento real. El objetivo final es que ganes.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Más clientes y ventas</li>
+                        <li><i class="fas fa-check-circle"></i> Embudos y automatizaciones</li>
+                        <li><i class="fas fa-check-circle"></i> Landing Pages de conversión</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="servicios">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Nuestros Servicios Clave</h2>
+                <p class="section-subtitle">Soluciones concretas para ejecutar la estrategia C-D-G</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-item" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-ad"></i>
+                    <h4>Social Ads & Publicidad</h4>
+                </div>
+                <div class="service-item" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-palette"></i>
+                    <h4>Diseño & Identidad Visual</h4>
+                </div>
+                 <div class="service-item" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-laptop-code"></i>
+                    <h4>Landing Pages</h4>
+                </div>
+                 <div class="service-item" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-filter"></i>
+                    <h4>Embudos de Venta</h4>
+                </div>
+                 <div class="service-item" data-aos="zoom-in" data-aos-delay="500">
+                    <i class="fas fa-robot"></i>
+                    <h4>Automatizaciones</h4>
+                </div>
+                 <div class="service-item" data-aos="zoom-in" data-aos-delay="600">
+                    <i class="far fa-comments"></i>
+                    <h4>Consultoría Estratégica</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contacto">
+        <div class="container cta-content" data-aos="fade-up">
+            <h2>¿Listo para elevar tu marca?</h2>
+            <p>Deja de adivinar. Empieza a aplicar una estrategia que funciona y convierte.</p>
+            <a href="#" class="btn btn-primary btn-lg">Solicitar Consultoría Inicial</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/creatte.do” target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                
+                <a href="#" class="social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2024 CREATTE Estudio. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar la librería de animaciones
+        AOS.init({
+            duration: 800, // Duración de las animaciones en milisegundos
+            once: true,    // Si true, la animación solo ocurre una vez al bajar
+            offset: 100    // Comienza la animación un poco antes de que el elemento entre en pantalla
+        });
+    </script>
+
+</body>
+</html>
